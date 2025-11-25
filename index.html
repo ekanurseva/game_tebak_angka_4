@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Tebak Angka</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #374151;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+            color: #374151;
+        }
+
+        .reset-btn {
+            background: #10b981;
+        }
+
+        .reset-btn:hover {
+            background: #059669;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Game Tebak Angka</h2>
+        <p>Tebak angka antara 1 sampai 10</p>
+
+        <input type="number" id="guess" placeholder="Masukkan angka..." min="1" max="10">
+        <br>
+
+        <button onclick="checkGuess()">Tebak</button>
+
+        <div class="message" id="message"></div>
+
+        <button class="reset-btn" onclick="resetGame()" id="resetBtn" style="display:none;">
+            Main Lagi
+        </button>
+    </div>
+
+    <script>
+        let number = Math.floor(Math.random() * 10) + 1;
+
+        function checkGuess() {
+            let guess = parseInt(document.getElementById("guess").value);
+            let message = document.getElementById("message");
+
+            if (!guess) {
+                message.textContent = "Masukkan angka terlebih dahulu.";
+                return;
+            }
+
+            if (guess < 1 || guess > 10) {
+                message.textContent = "Angka harus 1–10.";
+                return;
+            }
+
+            if (guess === number) {
+                message.textContent = "Benar! Kamu berhasil!";
+                document.getElementById("resetBtn").style.display = "block";
+            } else if (guess < number) {
+                message.textContent = "Terlalu kecil.";
+            } else {
+                message.textContent = "Terlalu besar.";
+            }
+        }
+
+        function resetGame() {
+            number = Math.floor(Math.random() * 10) + 1;
+            document.getElementById("guess").value = "";
+            document.getElementById("message").textContent = "";
+            document.getElementById("resetBtn").style.display = "none";
+        }
+    </script>
+</body>
+</html>
